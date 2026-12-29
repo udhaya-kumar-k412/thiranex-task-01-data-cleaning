@@ -5,9 +5,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 
-# ==========================================
-# 1. PROJECT SETUP
-# ==========================================
+
 
 folder = Path(__file__).parent
 
@@ -17,36 +15,28 @@ original_records = len(df)
 
 print("Original Dataset Shape:", df.shape)
 
-# Store initial data quality information
+
 missing_before = df.isnull().sum()
 duplicates_before = int(df.duplicated().sum())
 
-# ==========================================
-# 2. REMOVE EXISTING DUPLICATES
-# ==========================================
+
 
 df = df.drop_duplicates()
 
-# ==========================================
-# 3. HANDLE MISSING VALUES
-# ==========================================
+
 
 df["Age"] = df["Age"].fillna(df["Age"].median())
 
 df["Salary"] = df["Salary"].fillna(df["Salary"].median())
 
-# ==========================================
-# 4. CONVERT DATA TYPES
-# ==========================================
+
 
 df["Join_Date"] = pd.to_datetime(
     df["Join_Date"],
     errors="coerce"
 )
 
-# ==========================================
-# 5. DETECT AND HANDLE OUTLIERS
-# ==========================================
+
 
 outlier_report = {}
 
@@ -67,21 +57,17 @@ for column in ["Age", "Salary"]:
 
     outlier_report[column] = int(outliers.sum())
 
-    # Cap outlier values within acceptable limits
+   
     df[column] = df[column].clip(
         lower=lower_limit,
         upper=upper_limit
     )
 
-# ==========================================
-# 6. REMOVE DUPLICATES CREATED AFTER CLEANING
-# ==========================================
+
 
 df = df.drop_duplicates()
 
-# ==========================================
-# 7. SAVE CLEANED DATASET
-# ==========================================
+
 
 df["Join_Date"] = df["Join_Date"].dt.strftime("%Y-%m-%d")
 
@@ -90,9 +76,6 @@ df.to_csv(
     index=False
 )
 
-# ==========================================
-# 8. DATA VISUALIZATION
-# ==========================================
 
 sns.set_theme(style="whitegrid")
 
@@ -101,7 +84,7 @@ fig, axes = plt.subplots(
     figsize=(14, 10)
 )
 
-# Chart 1: Employee count by department
+
 sns.countplot(
     data=df,
     x="Department",
@@ -112,7 +95,7 @@ axes[0, 0].set_title("Employee Count by Department")
 axes[0, 0].set_xlabel("Department")
 axes[0, 0].set_ylabel("Number of Employees")
 
-# Chart 2: Salary distribution
+
 sns.histplot(
     data=df,
     x="Salary",
@@ -123,7 +106,7 @@ sns.histplot(
 axes[0, 1].set_title("Salary Distribution")
 axes[0, 1].set_xlabel("Salary")
 
-# Chart 3: Age distribution
+
 sns.histplot(
     data=df,
     x="Age",
@@ -135,7 +118,7 @@ sns.histplot(
 axes[1, 0].set_title("Age Distribution")
 axes[1, 0].set_xlabel("Age")
 
-# Chart 4: Average salary by department
+
 sns.barplot(
     data=df,
     x="Department",
@@ -164,9 +147,7 @@ fig.savefig(
 
 plt.close(fig)
 
-# ==========================================
-# 9. GENERATE DATA QUALITY REPORT
-# ==========================================
+
 
 report = f"""
 THIRANEX DATA CLEANING PROJECT
@@ -219,9 +200,7 @@ with open(
 
     file.write(report)
 
-# ==========================================
-# 10. DISPLAY FINAL RESULTS
-# ==========================================
+
 
 print("\nDATA CLEANING COMPLETED!")
 
