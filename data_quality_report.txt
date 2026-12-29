@@ -1,0 +1,61 @@
+
+THIRANEX DATA CLEANING PROJECT
+========================================
+
+1. DATASET INFORMATION
+
+Original Records: 43
+Final Records: 41
+Columns: 5
+
+2. MISSING VALUES BEFORE CLEANING
+
+Name          0
+Age           4
+Salary        7
+Join_Date     0
+Department    0
+
+3. DUPLICATE RECORDS
+
+Duplicates Removed Initially: 1
+Remaining Duplicate Records: 0
+
+4. OUTLIERS DETECTED
+
+{'Age': 0, 'Salary': 6}
+
+5. MISSING VALUES AFTER CLEANING
+
+Name          0
+Age           0
+Salary        0
+Join_Date     0
+Department    0
+
+6. FINAL DATASET STATISTICS
+
+             Age        Salary
+count  41.000000     41.000000
+mean   34.926829  73733.695122
+std     9.223314   8189.145188
+min    21.000000  61000.000000
+25%    25.000000  68000.000000
+50%    36.000000  71841.000000
+75%    41.000000  77421.000000
+max    57.000000  90802.500000
+
+7. DEPARTMENT DISTRIBUTION
+
+Department
+HR         22
+Finance    10
+IT          9
+
+8. FINAL DATA QUALITY CHECK
+
+Total Missing Values: 0
+Total Duplicate Records: 0
+
+PROJECT STATUS: COMPLETED
+========================================
